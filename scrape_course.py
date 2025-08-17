@@ -1,20 +1,23 @@
 import sys
 import re
+import json
 import argparse
 from pathlib import Path
 from urllib.parse import urljoin
-from typing import List, Set, Tuple, Optional
+from typing import List, Set, Tuple, Optional, Dict
 
 # Reuse the existing scraping logic from scrape_modules
 from scrape_modules import (
     _fetch,
     download_module_pages,
-    scrape_files_to_json,
     clear_download_dir,
     clear_data_dir,
     ENTRY_YEAR_HINT,
     find_local_htm_for_code,
+    parse_module_html,
+    save_json,
 )
+from scrape_modules import DATA_DIR  # output directory for JSON
 
 
 def extract_module_codes_from_html(html: str) -> List[str]:
@@ -39,7 +42,7 @@ def extract_module_codes_from_html(html: str) -> List[str]:
 
 
 
-def process_course_url(url: str, entry_year_hint: Optional[int] = ENTRY_YEAR_HINT) -> List[str]:
+def process_course_url(url: str, entry_year_hint: Optional[int] = ENTRY_YEAR_HINT) -> List[Dict]:
     # Support local file paths and file:// URLs for offline use
     html: str = ""
     status: int = 200
@@ -126,25 +129,37 @@ def process_course_url(url: str, entry_year_hint: Optional[int] = ENTRY_YEAR_HIN
             except Exception:
                 continue
         if local_files:
-            out_paths = scrape_files_to_json(local_files)
-            written = [str(p) for p in out_paths]
-            for p in written:
-                print(f"Wrote {p}")
-            return written
+            modules: List[Dict] = []
+            for file in local_files:
+                try:
+                    html2 = file.read_text(encoding="utf-8", errors="ignore")
+                    data = parse_module_html(html2)
+                    data["source"] = str(file)
+                    modules.append(data)
+                except Exception:
+                    continue
+            return modules
         print(f"No module pages downloaded for course: {url}")
         return []
 
-    out_paths = scrape_files_to_json(files)
-    written = [str(p) for p in out_paths]
-    for p in written:
-        print(f"Wrote {p}")
-    return written
+    # Parse downloaded files into module dicts
+    modules: List[Dict] = []
+    for file in files:
+        try:
+            html3 = file.read_text(encoding="utf-8", errors="ignore")
+            data = parse_module_html(html3)
+            data["source"] = str(file)
+            modules.append(data)
+        except Exception:
+            continue
+    return modules
 
 
 def main(argv: List[str]) -> int:
-    parser = argparse.ArgumentParser(description="Scrape module JSONs from a University of Exeter course page URL.")
+    parser = argparse.ArgumentParser(description="Scrape module data from course page URLs and write a single aggregated JSON file under 'modules'.")
     parser.add_argument("urls", nargs="+", help="One or more course page URLs (e.g., https://www.exeter.ac.uk/study/undergraduate/courses/mathematics/mathsmm/)")
     parser.add_argument("--year", type=int, default=ENTRY_YEAR_HINT, help="Entry year hint to use when building module URLs (default: script setting)")
+    parser.add_argument("--out", type=str, default="course_modules.json", help="Output JSON filename (will be placed in data/)")
     args = parser.parse_args(argv)
 
     # Clear outputs at program start for a fresh run
@@ -157,15 +172,31 @@ def main(argv: List[str]) -> int:
     except Exception:
         pass
 
-    total_written = 0
+    all_modules: List[Dict] = []
     for url in args.urls:
-        written = process_course_url(url, args.year)
-        total_written += len(written)
+        modules = process_course_url(url, args.year)
+        all_modules.extend(modules)
 
-    if total_written == 0:
-        print("No JSON files were written.")
-    else:
-        print(f"Done. Wrote {total_written} JSON file(s).")
+    # Deduplicate by module_code while preserving order
+    seen_codes: Set[str] = set()
+    deduped: List[Dict] = []
+    for m in all_modules:
+        code = (m.get("module_code") or "").upper()
+        if code and code not in seen_codes:
+            seen_codes.add(code)
+            deduped.append(m)
+        elif not code:
+            # Include items with no code once (rare); use id by object id to prevent dups
+            deduped.append(m)
+
+    if not deduped:
+        print("No modules were found; no JSON file written.")
+        return 0
+
+    out_path = DATA_DIR / args.out
+    payload = {"modules": deduped}
+    save_json(payload, out_path)
+    print(f"Wrote aggregated JSON: {out_path} ({len(deduped)} modules)")
     return 0
 
 

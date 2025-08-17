@@ -139,7 +139,7 @@ def parse_module_html(html: str) -> Dict:
                     pass
                 elif label == "DURATION: WEEKS" or label.startswith("DURATION: WEEKS"):
                     result["duration_weeks"] = value
-                elif "Number of Students Taking Module" in label:
+                elif "NUMBER OF STUDENTS TAKING MODULE" in label:
                     result["students_anticipated"] = value
                 elif label == "MODULE CONVENER":
                     result["module_convener"] = value
