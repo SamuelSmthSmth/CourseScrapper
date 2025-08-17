@@ -1,0 +1,198 @@
+{
+  "fields": {
+    "module_title": {
+      "label_variants": [
+        "MODULE TITLE",
+        "<h1> before -"
+      ],
+      "css_hints": [
+        "table.headertable th",
+        "h1"
+      ]
+    },
+    "module_code": {
+      "label_variants": [
+        "MODULE CODE"
+      ],
+      "css_hints": [
+        "table.headertable th"
+      ]
+    },
+    "credit_value": {
+      "label_variants": [
+        "CREDIT VALUE"
+      ],
+      "css_hints": [
+        "table.headertable th",
+        "th:contains('CREDIT VALUE')+td"
+      ]
+    },
+    "ects_value": {
+      "label_variants": [
+        "ECTS VALUE"
+      ],
+      "css_hints": [
+        "table.headertable th"
+      ]
+    },
+    "duration_term": {
+      "label_variants": [
+        "DURATION: TERM"
+      ],
+      "css_hints": [
+        "table.headertable tr"
+      ]
+    },
+    "duration_weeks": {
+      "label_variants": [
+        "DURATION: WEEKS"
+      ],
+      "css_hints": [
+        "table.headertable tr"
+      ]
+    },
+    "students_anticipated": {
+      "label_variants": [
+        "Number of Students Taking Module"
+      ],
+      "css_hints": [
+        "table.headertable tr"
+      ]
+    },
+    "module_convener": {
+      "label_variants": [
+        "MODULE CONVENER"
+      ],
+      "css_hints": [
+        "table.headertable th"
+      ]
+    },
+    "entry_year": {
+      "label_variants": [
+        "- YYYY entry in h1"
+      ],
+      "css_hints": [
+        "h1"
+      ]
+    },
+    "description": {
+      "label_variants": [
+        "DESCRIPTION - summary of the module content"
+      ],
+      "css_hints": [
+        ".preview_heading + .preview_text_holder"
+      ]
+    },
+    "prerequisites": {
+      "label_variants": [
+        "Prerequisite modules:"
+      ],
+      "css_hints": [
+        ".preview_text_holder strong"
+      ]
+    },
+    "aims": {
+      "label_variants": [
+        "AIMS - intentions of the module"
+      ],
+      "css_hints": [
+        ".preview_heading + .preview_text_holder"
+      ]
+    },
+    "ilos": {
+      "label_variants": [
+        "INTENDED LEARNING OUTCOMES"
+      ],
+      "css_hints": [
+        ".preview_heading + .preview_text_holder"
+      ]
+    }
+  },
+  "notes": [
+    "Fields appear in <table class='headertable'> with TH label followed by TD value.",
+    "Entry year is typically in <h1> text as '- YYYY entry'.",
+    "Prerequisites may be embedded as bold text within the DESCRIPTION section.",
+    "Duration terms may appear as a header row 'DURATION: TERM' with week counts in the next row."
+  ],
+  "presence_counts": {
+    "module_title": 4,
+    "module_code": 4,
+    "credit_value": 4,
+    "ects_value": 4,
+    "duration_term": 4,
+    "duration_weeks": 4,
+    "students_anticipated": 0,
+    "module_convener": 4,
+    "entry_year": 4,
+    "description": 4,
+    "prerequisites": 0,
+    "aims": 4,
+    "ilos": 4
+  },
+  "sample_extracts": [
+    {
+      "module_title": "Mathematical Structures",
+      "module_code": "MTH1001",
+      "credit_value": 30,
+      "ects_value": 15.0,
+      "duration_term": "11,11,0",
+      "duration_weeks": "11",
+      "students_anticipated": null,
+      "entry_year": 2025,
+      "module_convener": "Prof Nigel Byott (Coordinator)",
+      "description": "A key aspect of mathematics is its ability to unify and generalise disparate situations exhibiting similar properties by developing the concepts and language to describe the common features abstractly and reason about them rigorously. In this module, you will be introduced to the language of logic, sets, and functions which underpins of all modern pure mathematics, and will learn how to use it to construct clear and logically correct mathematical proofs. The content goes beyond mathematics taught at A-level: you will learn and use methods to prove rigorous general results about the convergence of sequences and series, justifying the techniques developed in MTH1002 and laying the foundations for a deeper study of Analysis in MTH2008. You will also learn the definitions and properties of abstract algebraic structures such as groups and vector spaces. These ideas are developed further in MTH2010 and MTH2011. The material in this module is fundamental to many other modules in the mathematics degree programmes. It underpins the topics you will see in more advanced modules in fundemental mathematics and enables a deeper understanding and rigorous justification of the mathematical tools you will meet in more applied mathematics modules and which are widely used in physics, economics, and many other disciplines.",
+      "prerequisites": null,
+      "aims": "The purpose of this module is to provide you with an introduction to axiomatic reasoning in mathematics, particularly in relation to the perspective adopted by modern algebra and analysis. The building blocks of mathematics will be developed, from logic, sets and functions through to proving key properties of the standard number systems. We will introduce and explore the abstract definition of a group, and rigorously prove standard results in the theory of groups, before progressing to consider vector spaces, both in the abstract and with a specific focus on finite-dimensional vector spaces over the real numbers. The ideas and techniques of this module are essential to the further development of these themes in the two second-year streams Analysis and Algebra, and subsequent fundamental mathematics modules in years 3 and 4.",
+      "ilos": "On successful completion of this module, you should be able to: Module Specific Skills and Knowledge: 1 read, write and evaluate mathematical arguments, and express them in a clear and logically correct form. 2 use accurately the abstract language of sets, relations, functions and their mathematical properties; 3 identify and use common methods of proof and understand their foundations in the logical and axiomatic basis of modern mathematics; 4 state and apply properties of familiar number systems (N, Z, Z/nZ, Q, R) and the logical relationships between these properties; 5 recall key definitions, theorems and proofs in the theory of groups and vector spaces; Discipline Specific Skills and Knowledge: 6 evaluate the importance of abstract algebraic structures in unifying and generalising disparate situations exhibiting similar mathematical properties; 7 explore open-ended problems independently and clearly state their findings with appropriate justification; Personal and Key Transferable/ Employment Skills and Knowledge: 8 formulate and express precise and rigorous arguments, based on explicitly stated assumptions; 9 reason using abstract ideas and communicate reasoning effectively in writing; 10 use learning resources appropriately; 11 exhibit self-management and time management skills.",
+      "source": "C:\\Users\\Samuel\\Documents\\GitHub\\CourseScrapper\\htm_downloaded\\MTH1001.htm"
+    },
+    {
+      "module_title": "Mathematical Methods",
+      "module_code": "MTH1002",
+      "credit_value": 30,
+      "ects_value": 15.0,
+      "duration_term": "11,11,0",
+      "duration_weeks": "11",
+      "students_anticipated": null,
+      "entry_year": 2025,
+      "module_convener": "Prof Layal Hakim (Coordinator)",
+      "description": "During your mathematics degree, you will be solving problems and proving theories in several branches of mathematics such as in pure mathematics, in applications to science and engineering, and in statistics. Inevitably you need to be able to calculate. That is what gives the mathematics its great power. This module covers developed bodies of useful techniques as a toolkit of common knowledge. It brings emphasis on the techniques rather than the applications of the techniques. Such techniques will enable you to deepen your familiarity with, and generalise, methods that you have seen at school level mathematics. This module will study topics that include the geometry of conic sections, properties of functions such as continuity and differentiability, differential and integral calculus, limits and convergence of sequences and series including Power Series and Taylor Series. The module also develops the fundamentals of vector and matrix theory, multivariate calculus, and the classification of various types of differential equations as well as analytical methods for solving them. The material in this module provide intuition for, and examples of, many of the mathematical structures that will be discussed in the module MTH1001 Mathematical Structures, and supply a firm understanding of methods required in future modules in the mathematics degree. In particular, it develops methods that underpin the modules MTH2003 Differential Equations and MTH2004 Vector Calculus and Applications.",
+      "prerequisites": null,
+      "aims": "This module aims to develop your skills and techniques in calculus, geometry and algebra. It is primarily focused on developing methods and skills for accurate manipulation of the mathematical objects that form the basis of much of an undergraduate course in mathematics. Whilst the main emphasis of the module will be on practical methods and problem solving, all results will be stated formally and each sub-topic will be reviewed from a mathematically rigorous standpoint. The techniques developed in this course will be essential for much of your undergraduate degree programme, particularly the second-year streams of Analysis, Differential Equations & Vector Calculus, and Mathematical Modelling.",
+      "ilos": "On successful completion of this module, you should be able to: Module Specific Skills and Knowledge: 1 explain how techniques in differential and integral calculus are underpinned by formal rigour; 2 apply techniques in geometry and algebra to explore three dimensional analytic geometry; 3 perform accurate manipulations in algebra and calculus of several variables using a variety of standard techniques; 4 solve some specific classes of ordinary differential equations; Discipline Specific Skills and Knowledge: 5 demonstrate a basic knowledge of functions, sequences, series, limits and differential and integral calculus necessary for progression to successful further studies in the mathematical sciences; Personal and Key Transferable/ Employment Skills and Knowledge: 6 reason using abstract ideas, and formulate and solve problems and communicate reasoning and solutions effectively in writing; 7 use learning resources appropriately; 8 exhibit self-management and time-management skills.",
+      "source": "C:\\Users\\Samuel\\Documents\\GitHub\\CourseScrapper\\htm_downloaded\\MTH1002.htm"
+    },
+    {
+      "module_title": "Mathematical Modelling",
+      "module_code": "MTH1003",
+      "credit_value": 30,
+      "ects_value": 15.0,
+      "duration_term": "11,11,0",
+      "duration_weeks": "11",
+      "students_anticipated": null,
+      "entry_year": 2025,
+      "module_convener": "Dr Jemma Shipton (Coordinator)",
+      "description": "This module will introduce you to the theory and tools for analysing real physical systems, such as pendulums, planetary motion, and predator-prey models. You will also develop programming and coding skills using a language such as Python, and learn how mathematical theory and computer-based modelling can complement each other to help us understand and predict the world around us. This module will also introduce you to the process of mathematical research and help you to understand the nature of the mathematical research community that you will be joining at the University of Exeter. You will work individually or as part of a team to carry out three short projects that will develop a range of individual and group research and communication skills. The ideas and skills in the module are developed further in MTH2005 Modelling: Theory and Practise.",
+      "prerequisites": null,
+      "aims": "The module aims to introduce you to Newtonian dynamics and its applications; to show you the use of calculus and vectors in the modelling of physical systems; to introduce you to applied mathematics as a tool for investigating natural phenomena. As examples, you will explore the consequences of physical laws, as well as the behaviour of physical and natural systems from projectiles to predator-prey systems and planetary motion. The module aims also to develop your abilities to: express mathematical problems in a form suitable for solution by computer; use computer languages such as Python to develop computer models for independent exploration; programme in order to solve mathematical problems; collaborate in small teams to tackle mathematical projects. The module will provide reinforcing material for other core stage one modules in mathematics.",
+      "ilos": "On successful completion of this module, you should be able to : Module Specific Skills and Knowledge: Recall and apply basic techniques in classical mechanics to model simple mechanical and dynamical systems; Work on your own and as part of a small team to formulate and solve both well-defined and more open-ended problems in mathematics; Use a high-level programming language for basic numerical analysis, simulation and data visualisation. Discipline Specific Skills and Knowledge: Formulate models of the physical world, applying mathematical machinery such as vectors and calculus to develop and analyse these models; Present your findings in a logical and coherent manner; Use mathematical computing software (such as Python) to assist problem solving. Personal and Key Transferable/ Employment Skills and Knowledge: Formulate and solve problems; Work effectively as part of a small team; Communicate orally with team members and via written presentation; Undertake research using a variety of sources.",
+      "source": "C:\\Users\\Samuel\\Documents\\GitHub\\CourseScrapper\\htm_downloaded\\MTH1003.htm"
+    },
+    {
+      "module_title": "Probability, Statistics and Data",
+      "module_code": "MTH1004",
+      "credit_value": 30,
+      "ects_value": 15.0,
+      "duration_term": "11,11,0",
+      "duration_weeks": "11",
+      "students_anticipated": null,
+      "entry_year": 2025,
+      "module_convener": "Dr Chaitra H. Nagaraja (Coordinator)",
+      "description": "Our ability to collect and analyse data is increasingly driving our world. Statistics is concerned with both the practice of analysing data to learn about the world, and the theory that underpins the methods and models used for data collection and analysis. This theory is itself based on probability, the mathematics of chance and uncertainty. In this module, you will learn about the mathematics of combinatorics and probability, and the key ideas of statistical modelling and inference, in which probability is used to quantify uncertainty. You will also gain experience of employing these ideas to analyse data using statistical software such as the R programming environment. The module develops key ideas and techniques that form the foundation of modules such as MTH2006 Statistical Modelling and Inference.",
+      "prerequisites": null,
+      "aims": "The aim of this module is to introduce you to basic topics in probability, statistics and data analysis. This module provides the foundation for the second-year stream in Statistical Modelling and Inference, and subsequent modules in statistics in years 3 and 4.",
+      "ilos": "On successful completion of this module you should be able to : Module Specific Skills and Knowledge: demonstrate a sound understanding of selected essential topics in probability theory, including the ability to apply those concepts in tackling an appropriate range of problems; demonstrate a knowledge of the basic ideas of statistical inference, including probability distributions, point and interval estimation and hypothesis tests; use the statistical programming environment R to manipulate, visualise and analyse data. Discipline Specific Skills and Knowledge: show sufficient knowledge of fundamental mathematical and statistical concepts, manipulations and results. Personal and Key Transferable/ Employment Skills and Knowledge: reason using abstract ideas, formulate and solve problems and communicate reasoning and solutions effectively in writing; use learning resources appropriately; exhibit self-management and time-management skills.",
+      "source": "C:\\Users\\Samuel\\Documents\\GitHub\\CourseScrapper\\htm_downloaded\\MTH1004.htm"
+    }
+  ]
+}
